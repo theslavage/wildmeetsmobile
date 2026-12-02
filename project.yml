@@ -1,0 +1,38 @@
+name: WildMeets
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  LiveKit:
+    url: https://github.com/livekit/client-sdk-swift.git
+    exactVersion: 2.20.1
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  WildMeets:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: LiveKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.wildmeets.mobile
+        INFOPLIST_FILE: Config/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    scheme:
+      testTargets: [WildMeetsTests]
+  WildMeetsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: app.wildmeets.mobile.tests
+    dependencies:
+      - target: WildMeets
