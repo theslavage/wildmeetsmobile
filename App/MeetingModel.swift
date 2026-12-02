@@ -343,8 +343,8 @@ final class MeetingModel: ObservableObject {
 
     func leave() async {
         guard let room else { return }
+        busy = true
         self.room = nil
-        stage = .check
         hostTask?.cancel()
         hostTask = nil
         requests = []
@@ -353,6 +353,8 @@ final class MeetingModel: ObservableObject {
         voice.stop()
         await room.disconnect()
         AudioManager.shared.capturePostProcessingDelegate = nil
+        busy = false
+        stage = .check
     }
 
     func home() {
